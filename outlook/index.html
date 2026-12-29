@@ -137,7 +137,9 @@
     .version { margin-top: 10px; color: #6b7c8d; font-size: 11px; text-align: right; }
 
     .how { margin-top: 24px; }
-    .how > p { margin: -8px 0 20px; color: #58718a; font-size: 14px; line-height: 21px; }
+    .how h2 { margin-bottom: 10px; }
+    .how > p { margin: 0 0 16px; color: #58718a; font-size: 14px; line-height: 21px; }
+    .how > .check { padding: 12px 16px; border-left: 3px solid #fb3c06; background: #fff3ef; color: #182c4c; }
     .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .steps h3 { margin: 0 0 8px; font-size: 15px; line-height: 21px; }
     .steps ol, .steps p { margin: 0; font-size: 14px; line-height: 21px; }
@@ -221,7 +223,7 @@
           table formatting, PNG images and standard email fonts.
         </div>
 
-        <div class="version">Outlook version 1.2.0</div>
+        <div class="version">Outlook version 1.3.0</div>
       </div>
     </section>
 
@@ -231,12 +233,18 @@
         Copy the signature first, then follow the steps for your Outlook. If you use
         more than one, check that the signature shows in each.
       </p>
+      <p class="check">
+        <b>Is all the text black?</b> SHIFTERS should be orange, as in the preview. If it
+        isn't, Outlook merged the formatting. Delete the signature, set Outlook to
+        <b>Keep source formatting</b>, then copy and paste it again.
+      </p>
 
       <div class="steps">
         <div>
           <h3>New Outlook for Windows, and Outlook in the browser</h3>
           <ol>
             <li>Select <b>File &gt; Settings</b> (<bdi dir="rtl">קובץ &gt; הגדרות</bdi>).</li>
+            <li><b>Do this before you paste:</b> select <b>Mail &gt; Compose and reply</b>. Under <b>Cut, copy, and paste</b>, set <b>Pasting from other apps</b> to <b>Keep source formatting</b>, and save.</li>
             <li>Select <b>Accounts &gt; Signatures</b> (<bdi dir="rtl">חשבונות &gt; חתימות</bdi>).</li>
             <li>Select <b>Add signature</b> (<bdi>הוסף חתימה</bdi>) and give it a name.</li>
             <li>Click in the box below the name and paste with <b>Ctrl+V</b>.</li>
@@ -252,6 +260,7 @@
             <li>Open a new email. On the <b>Message</b> tab (<bdi>הודעה</bdi>), select <b>Signature &gt; Signatures</b> (<bdi dir="rtl">חתימה &gt; חתימות</bdi>).</li>
             <li>Under <b>Select signature to edit</b>, choose <b>New</b> (<bdi>חדש</bdi>) and type a name.</li>
             <li>Click in the <b>Edit signature</b> box (<bdi>ערוך חתימה</bdi>) and paste with <b>Ctrl+V</b>.</li>
+            <li>If the text turns black, delete it. In the main Outlook window, go to <b>File &gt; Options &gt; Mail &gt; Editor Options &gt; Advanced</b> and set <b>Pasting from other programs</b> to <b>Keep Source Formatting</b>. Then paste again.</li>
             <li>Under <b>Choose default signature</b>, pick it for <b>New messages</b> (<bdi>הודעות חדשות</bdi>) and <b>Replies/forwards</b> (<bdi>תשובות/העברות</bdi>).</li>
             <li>Select <b>OK</b> (<bdi>אישור</bdi>), then open another new email to see it.</li>
           </ol>
@@ -328,9 +337,14 @@
     const ORANGE = "#fb3c06";
 
     // Outlook drops much of a web page's CSS, so every cell carries its own
-    // font, size and colour, and every image its size in pixels.
+    // font, size and colour, and every image its size in pixels. The text
+    // carries them too, because some editors keep only what is on the text.
+    function styled(text, style) {
+      return `<span style="${FONT}${style}">${text}</span>`;
+    }
+
     function textRow(text, padding, style) {
-      return `<tr><td align="left" style="padding:${padding};${FONT}${style}">${text}</td></tr>`;
+      return `<tr><td align="left" style="padding:${padding};${FONT}${style}">${styled(text, style)}</td></tr>`;
     }
 
     // Classic Outlook draws letters a little wider than a browser does and
@@ -349,7 +363,7 @@
       return `<td width="21" align="left" valign="middle" style="box-sizing:border-box;width:21px;padding:0 5px 9px 0;font-size:11px;line-height:16px;">` +
         `<img src="${icon}" width="16" height="16" alt="" border="0" style="display:block;width:16px;height:16px;border:0;"></td>` +
         `<td width="${width}" align="left" valign="middle" nowrap style="box-sizing:border-box;width:${width}px;padding:0 0 9px 0;${cell}">` +
-        `<a href="${href}" style="color:${INK};text-decoration:none;"><span style="color:${INK};text-decoration:none;">${text}</span></a></td>`;
+        `<a href="${href}" style="${FONT}font-size:11px;color:${INK};text-decoration:none;">${styled(text, `font-size:11px;line-height:16px;color:${INK};text-decoration:none;`)}</a></td>`;
     }
 
     function signatureHtml(person, image) {
@@ -363,6 +377,7 @@
       contacts.push([image.web, "www.shiftersai.com", "https://www.shiftersai.com"]);
       const cells = contacts.map((contact) => contactCells(...contact)).join("");
 
+      const motto = `font-size:10px;line-height:13px;letter-spacing:4px;color:${ORANGE};`;
       return `<table role="presentation" dir="ltr" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;direction:ltr;${FONT}color:${INK};">` +
         `<tr><td rowspan="4" width="130" align="left" valign="middle" style="box-sizing:border-box;width:130px;padding:0 16px 0 0;border-right:2px solid ${ORANGE};">` +
         `<img src="${image.logo}" width="112" height="112" alt="Shifters" border="0" style="display:block;width:112px;height:112px;border:0;"></td>` +
@@ -372,7 +387,7 @@
         `<tr><td align="left" valign="top" style="padding:0 0 0 18px;">` +
         `<table role="presentation" dir="ltr" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;direction:ltr;">` +
         `<tr>${cells}</tr>` +
-        `<tr><td colspan="${contacts.length * 2}" align="left" style="padding:8px 0 0 0;border-top:1px solid #c8d1d9;${FONT}font-size:10px;line-height:13px;letter-spacing:4px;color:${ORANGE};">ROBOTS GO FIRST.</td></tr>` +
+        `<tr><td colspan="${contacts.length * 2}" align="left" style="padding:8px 0 0 0;border-top:1px solid #c8d1d9;${FONT}${motto}">${styled("ROBOTS GO FIRST.", motto)}</td></tr>` +
         `</table></td></tr></table>`;
     }
 
@@ -463,7 +478,7 @@
       }
       try {
         await copy(formatted ? signatureHtml(person, images.copied) : "", signatureText(person));
-        say(formatted ? "Signature copied. Paste it into Outlook." : "Plain text copied.");
+        say(formatted ? "Signature copied. Paste it into Outlook, and check that SHIFTERS is orange." : "Plain text copied.");
       } catch (error) {
         say("Copy failed. Please try again.", true);
       }
