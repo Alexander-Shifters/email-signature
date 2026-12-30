@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>השבוע ב־168 שעות</title>
+<meta name="claude:search" content="A Hebrew, right-to-left weekly time questionnaire. A parent taps how many minutes each care task takes and how many times she does it for each child, plus hours for a typical weekday and a weekend at home, and the page works out hours and percentages of a 168-hour week, with a week grid that fills in color and a copy button. Also called a time audit, time tracker or time use calculator. Each question also takes an answer of her own. Answers are not saved or sent.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fffdf8;--ink:#2a1a40;--soft:#655778;--sun:#ffc145;--card:#fff1cf;--line:#cbbfae;--family:#ec4f3a;--sleep:#36429f;--work:#a86a12;--drive:#128a91;--me:#d8408f;--none:#d9d0c3;--pick:#2a1a40;--onpick:#ffffff;--bad:#b3261e;--hc:#ffffffa6;--tr:#2a1a4017}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1d1530;--ink:#f6efff;--soft:#bfb2d4;--sun:#4b2c73;--card:#2b2044;--line:#5e5080;--family:#ff7a63;--sleep:#8b9bff;--work:#f0b44c;--drive:#43c8cd;--me:#ff86c0;--none:#54496c;--pick:#ffd06b;--onpick:#2a1a40;--bad:#ff9d8c;--hc:#ffffff26;--tr:#ffffff1c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1d1530;--ink:#f6efff;--soft:#bfb2d4;--sun:#4b2c73;--card:#2b2044;--line:#5e5080;--family:#ff7a63;--sleep:#8b9bff;--work:#f0b44c;--drive:#43c8cd;--me:#ff86c0;--none:#54496c;--pick:#ffd06b;--onpick:#2a1a40;--bad:#ff9d8c;--hc:#ffffff26;--tr:#ffffff1c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Assistant,"Arial Hebrew",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Secular One",Assistant,Arial,sans-serif;font-weight:400;margin:0;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(36px,10vw,52px)}h2{font-size:30px}h3{font-size:22px}
+p{margin:0}
+.in{max-width:680px;margin:auto;padding-inline:16px}
+header{background:var(--sun);padding-block:28px 30px}
+header p{margin-top:10px;max-width:34em}
+.week{display:grid;gap:3px;margin-top:22px}
+.row{display:grid;grid-template-columns:20px repeat(24,minmax(0,1fr));gap:2px;align-items:center}
+.row b{font-size:15px;line-height:1}
+.c{aspect-ratio:1;border-radius:3px;background:var(--none)}
+header .c{background:var(--hc)}
+.family.family{background:var(--family)}.sleep.sleep{background:var(--sleep)}.work.work{background:var(--work)}.drive.drive{background:var(--drive)}.me.me{background:var(--me)}
+section{padding-block:34px 10px}
+section>.in>p{color:var(--soft);margin-top:6px}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding-block:10px;border-bottom:2px solid var(--line);margin-top:14px}
+.bar .cells{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px}
+.bar .c{aspect-ratio:auto;height:14px}
+.bar div+div{font-size:15px;font-weight:700;margin-top:4px}
+.over{background:var(--card);border-radius:12px;padding:12px 14px;margin-top:14px}
+[hidden]{display:none!important}
+fieldset{border:0;margin:0;padding:22px 0 0}
+.task{margin-top:22px;padding:16px 14px;border-radius:16px;background:var(--card)}
+.task fieldset{padding-top:12px}.task legend{font-size:16px;font-weight:600}
+.sum{margin-top:12px;font-weight:700}
+legend{padding:0;font-weight:700;font-size:18px;line-height:1.3}
+.hint{color:var(--soft);font-size:16px;line-height:1.35;margin-top:2px}
+.opts{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:6px;margin-top:8px}
+.qs .opts span{padding-inline:2px;border-radius:14px;background:var(--bg)}
+#wish .opts,#resto{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:600px){#wish .opts,#resto{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.opts label{position:relative;display:block}
+.opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opts span{display:flex;align-items:center;justify-content:center;text-align:center;height:100%;min-height:46px;padding:6px 8px;border:2px solid var(--line);border-radius:22px;font-weight:600;font-size:16px;line-height:1.2}
+.opts input:checked+span{background:var(--pick);border-color:var(--pick);color:var(--onpick)}
+.opts input:focus-visible+span,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--drive);outline-offset:2px}
+button{font:700 17px/1.2 Assistant,Arial,sans-serif;min-height:48px;padding:10px 20px;border-radius:24px;border:2px solid var(--pick);background:none;color:var(--ink);cursor:pointer}
+button.main{background:var(--pick);color:var(--onpick);width:100%}
+button:disabled{opacity:.45;cursor:default}
+.own{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px;font-weight:600}
+.own input{font:700 18px/1.2 Assistant,Arial,sans-serif;width:74px;min-height:46px;padding:6px 8px;text-align:center;border:2px solid var(--pick);border-radius:12px;background:var(--bg);color:var(--ink)}
+.own input.txt{width:100%;text-align:start;padding-inline:14px}
+.own input:focus-visible{outline:3px solid var(--drive);outline-offset:2px}
+.own input[aria-invalid=true]{border-color:var(--family)}
+.err{flex-basis:100%;font-size:16px;font-weight:700;color:var(--bad)}
+#res{background:var(--card);margin-top:40px;padding-bottom:44px}
+#res .in>*+*{margin-top:18px}
+#res p{color:var(--ink)}
+.g{margin-top:16px}
+.g div:first-child{display:flex;gap:10px;align-items:baseline}
+.g span{white-space:nowrap}
+.g strong{flex:1 1 0;font-size:18px}
+.g .p{font:400 30px/1 "Secular One",Arial,sans-serif;min-width:2.1em;text-align:end}
+.track{height:12px;border-radius:6px;background:var(--tr);margin-top:6px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:6px;background:var(--none)}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+dl{margin:0}dt{font-weight:700;margin-top:10px}dd{margin:2px 0 0;display:flex;justify-content:space-between;gap:16px}
+pre{font:16px/1.6 Assistant,Arial,sans-serif;white-space:pre-wrap;margin:0;background:var(--bg);border-radius:12px;padding:14px 16px;user-select:all}
+footer{padding-block:24px 48px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>השבוע ב־168 שעות</h1>
+<p>סמני תשובות על שבוע רגיל, והדף יחשב לבד לאן הולך הזמן. אפשר לענות בערך.</p>
+<p><b>כל שעה נספרת פעם אחת.</b> אם קורים שני דברים ביחד, סמני רק את העיקרי.</p>
+<div class="week" id="hero" aria-hidden="true"></div>
+</div></header>
+<main>
+<section id="s-n"><div class="in"><h2>כל יום</h2><p>דברים שחוזרים בכל יום בשבוע, גם בלילה. סמני כמה דקות לוקחת כל פעם וכמה פעמים <b>את</b> עושה את זה, והדף יכפיל לבד.</p></div><div class="in qs"></div></section>
+<section id="s-w"><div class="in"><h2>יום חול רגיל</h2><p>ראשון עד חמישי. בלי מה שכבר סימנת למעלה.</p></div><div class="bar"><div class="in"><div class="cells" aria-hidden="true"></div><div class="t"></div></div></div><div class="in"><p class="over" hidden></p><div class="qs"></div></div></section>
+<section id="s-e"><div class="in"><h2>שישי ושבת</h2><p>סוף שבוע רגיל בבית. ליום אחד, ממוצע בין השניים.</p></div><div class="bar"><div class="in"><div class="cells" aria-hidden="true"></div><div class="t"></div></div></div><div class="in"><p class="over" hidden></p><div class="qs"></div></div></section>
+<section><div class="in" id="wish"></div></section>
+<section id="res"><div class="in">
+<h2>168 השעות שלך</h2>
+<p id="empty">התוצאה תופיע כאן ברגע שתסמני תשובה ראשונה.</p>
+<p id="missing"></p>
+<p id="scaled"></p>
+<div id="out">
+<div class="week" id="grid" aria-hidden="true"></div>
+<div id="groups"></div>
+<fieldset id="restq"><legend id="restt"></legend><div class="hint">למשל הארוחות והמקלחת שלך. לאן הזמן הזה בעיקר הולך?</div><div class="opts" id="resto"></div><div id="restx"></div></fieldset>
+<details><summary>מה נכלל בכל קבוצה</summary><dl id="parts"></dl></details>
+</div>
+<h3>להעתיק ולשלוח</h3>
+<pre id="text"></pre>
+<button type="button" class="main" id="copy">להעתיק את התוצאה</button>
+<p id="said" role="status"></p>
+</div></section>
+</main>
+<footer><div class="in"><p>התשובות לא נשמרות ולא נשלחות לשום מקום. אם הדף ייסגר הן יימחקו, אז כדאי להעתיק את התוצאה לפני שיוצאים.</p><p style="margin-top:14px"><button type="button" id="reset">למחוק הכול ולהתחיל מחדש</button></p></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i), DAY=1440;
+const G={family:'משפחה, ילדים ובית',sleep:'שינה',work:'עבודה או לימודים',drive:'נסיעות',me:'זמן אישי',none:'לא סומן'};
+const D={w:{n:5,name:'יום חול'},e:{n:2,name:'שישי ושבת'}};
+// d: n = every day of the week, w = weekday, e = Friday and Saturday
+// A question is hours a day (o, in minutes), or a task: rows of minutes each time and counts, multiplied (per: days the counts cover)
+const BIG='לגדולה', SMALL='לקטן', AVG='כמה דקות לוקחת כל פעם?';
+const Q=[
+{d:'n',k:'sleep',g:'sleep',s:'שינה',q:'כמה זמן (בשעות) את ישנה ביממה?',h:'רק שינה בפועל, כולל תנומות.',o:[240,300,360,420,480]},
+{d:'n',k:'diaper',g:'family',s:'החלפת חיתולים',q:'החלפת חיתולים',h:'',avg:[AVG,[2,3,5,7,10]],per:1,rows:[['כמה פעמים ביום '+BIG+'?',[0,1,2,3,4]],['כמה פעמים ביום '+SMALL+'?',[4,6,8,10,12]]]},
+{d:'n',k:'feed',g:'family',s:'האכלות של הקטן',q:'האכלות של הקטן',h:'ביממה שלמה, כולל לילה.',avg:['כמה דקות לוקחת כל האכלה?',[10,15,20,30,45]],per:1,rows:[['כמה האכלות ביממה?',[4,6,8,10,12]]]},
+{d:'n',k:'meal',g:'family',s:'ארוחות עם הגדולה',q:'ארוחות עם הגדולה',h:'הארוחה עצמה. הבישול נספר בעבודות הבית.',avg:['כמה דקות לוקחת כל ארוחה?',[10,15,20,30,45]],per:1,rows:[['כמה ארוחות ביום?',[0,1,2,3,4]]]},
+{d:'n',k:'bed',g:'family',s:'הרדמות והרגעות',q:'הרדמות והרגעות',h:'כולל הקימות בלילה, בלי זמן ההאכלה.',avg:[AVG,[5,10,20,30,45]],per:1,rows:[['כמה פעמים ביממה '+BIG+'?',[0,1,2,3,4]],['כמה פעמים ביממה '+SMALL+'?',[0,2,4,6,8]]]},
+{d:'n',k:'dress',g:'family',s:'הלבשה והתארגנות',q:'הלבשה והתארגנות',h:'',avg:[AVG,[3,5,10,15,20]],per:1,rows:[['כמה פעמים ביום '+BIG+'?',[0,1,2,3,4]],['כמה פעמים ביום '+SMALL+'?',[0,1,2,3,4]]]},
+{d:'n',k:'bath',g:'family',s:'מקלחות',q:'מקלחות',h:'',avg:[AVG,[5,10,15,20,30]],per:7,rows:[['כמה פעמים בשבוע '+BIG+'?',[0,2,3,5,7]],['כמה פעמים בשבוע '+SMALL+'?',[0,2,3,5,7]]]},
+{d:'w',k:'gan',g:'drive',s:'הדרך לגן',q:'הדרך לגן',h:'מהרגע שיצאת ועד שחזרת, גם אם זה בתחבורה ציבורית.',avg:['כמה דקות לוקחת הבאה או איסוף?',[20,30,45,60,90]],per:5,rows:[['כמה הבאות בשבוע?',[0,1,2,3,4,5]],['כמה איסופים בשבוע?',[0,1,2,3,4,5]]]},
+{d:'w',k:'bus',g:'drive',s:'שאר התחבורה הציבורית',q:'כמה זמן (בשעות) את בתחבורה ציבורית לדברים אחרים?',h:'הדרך לגן כבר נספרה למעלה, אז אל תוסיפי אותה.',o:[0,30,60,90,120]},
+{d:'w',k:'play',g:'family',s:'משחק וזמן עם הילדים',q:'כמה זמן (בשעות) הולך על משחק וזמן עם הילדים?',h:'שניהם ביחד. בלי האכלות, חיתולים והרדמות.',o:[0,60,120,180,240]},
+{d:'w',k:'house',g:'family',s:'בית וסידורים',q:'כמה זמן (בשעות) הולך על הבית והסידורים?',h:'בישול, כביסה, ניקיון, קניות, תורים. רק ביום חול: על סוף השבוע יש שאלה נפרדת בהמשך.',o:[0,60,120,180,240]},
+{d:'w',k:'work',g:'work',s:'עבודה או לימודים',q:'כמה זמן (בשעות) את עובדת או לומדת?',h:'גם מהבית. בלי הדרך.',o:[0,240,360,480,540]},
+{d:'w',k:'me',g:'me',s:'זמן אישי',q:'כמה זמן (בשעות) הוא רק שלך?',h:'בלי אחריות על אף אחד. טלפון תוך כדי טיפול בילדים לא נחשב.',o:[0,30,60,120,180]},
+{d:'e',k:'eplay',g:'family',s:'משחק וזמן עם הילדים',q:'כמה זמן (בשעות) הולך על משחק וזמן עם הילדים?',h:'שניהם ביחד. בלי האכלות, חיתולים והרדמות.',o:[60,120,240,360,480]},
+{d:'e',k:'ehouse',g:'family',s:'בית וסידורים',q:'כמה זמן (בשעות) הולך על הבית בסוף השבוע?',h:'בישול, כלים, כביסה, ניקיון, סדר.',o:[0,60,120,180,240]},
+{d:'e',k:'people',g:'family',s:'משפחה וחברים',q:'כמה זמן (בשעות) את עם משפחה וחברים בבית?',h:'אירוח, ארוחה משותפת, שיחות.',o:[0,60,120,180,240]},
+{d:'e',k:'eme',g:'me',s:'זמן אישי',q:'כמה זמן (בשעות) הוא רק שלך?',h:'בלי אחריות על אף אחד.',o:[0,30,60,120,240]}];
+// Every row of buttons on the page. u: hours, min (minutes each time) or times
+const ROWS=Q.flatMap(q=>q.o?[{q,k:q.k,u:'hours',o:q.o}]:[{q,k:q.k+'A',u:'min',t:q.avg[0],o:q.avg[1]},...q.rows.map(([t,o],i)=>({q,k:q.k+'BC'[i],u:'times',t,o}))]);
+// Minutes a day for one question from the row answers v, and whether it still misses something
+function item(q,v){
+  if(q.o)return {m:v[q.k]||0,miss:!(q.k in v)};
+  const n=q.rows.map((_,i)=>v[q.k+'BC'[i]]), sum=n.reduce((t,x)=>t+(x||0),0), avg=v[q.k+'A'];
+  return {m:(avg||0)*sum/q.per,miss:n.some(x=>x===undefined)||sum>0&&avg===undefined};
+}
+const WISH=['שינה','זמן לעצמי','זמן זוגי','זמן עם הילדים','משפחה וחברים','ספורט','מנוחה'];
+const REST={none:'להשאיר לא סומן',family:'ילדים ובית',me:'זמן אישי',sleep:'מנוחה ושינה'};
+
+const face=(m,u)=>u!=='hours'?m:m/60;
+const hrs=(h,raw)=>h===0?(raw>0?'פחות משעה':'0 שעות'):h===1?'שעה':h===2?'שעתיים':h+' שעות';
+const near=m=>{m=Math.round(m);const i=Math.floor(m/60),r=m%60,t=r===30?'חצי':r===15?'רבע':r+' דקות';
+  return !i?(r===30?'חצי שעה':r===15?'רבע שעה':r+' דקות'):!r?hrs(i,0):i<3?hrs(i,0)+(r%60===30||r===15?' ו'+t:' ו־'+t):`${i} שעות ו־${r} דקות`};
+
+// Whole numbers that add up to exactly `total` (largest remainder)
+function fit(vals,total){
+  const s=vals.reduce((a,b)=>a+b,0); if(!s)return vals.map(()=>0);
+  const x=vals.map(v=>v*total/s), r=x.map(v=>Math.floor(v+1e-9)); let left=total-r.reduce((a,b)=>a+b,0);
+  x.map((v,i)=>[v-r[i],i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,left).forEach(([,i])=>r[i]++);
+  return r;
+}
+// a: {sleep:420,...} in minutes a day; rest: the group that takes the unmarked time
+function calc(a,rest='none'){
+  const days={}, item={}, ks=Object.keys(G), zero=()=>Object.fromEntries(ks.map(g=>[g,0])), group=zero(); let spare=0;
+  for(const d in D){
+    const qs=Q.filter(q=>q.d===d||q.d==='n'), raw=qs.reduce((t,q)=>t+(a[q.k]||0),0), f=raw>DAY?DAY/raw:1, by=zero();
+    for(const q of qs){const m=(a[q.k]||0)*f; by[q.g]+=m; const n=q.g+'|'+q.s; item[n]=(item[n]||0)+m*D[d].n}
+    const free=Math.max(0,DAY-raw); spare+=free*D[d].n; by[rest]+=free;
+    for(const g of ks)group[g]+=by[g]*D[d].n;
+    const c=fit(ks.map(g=>by[g]),24);
+    days[d]={raw,over:Math.max(0,raw-DAY),free,cells:ks.flatMap((g,i)=>Array(c[i]).fill(g))};
+  }
+  const v=ks.map(g=>group[g]), h=fit(v,168), p=fit(v,100);
+  return {days,item,spare,groups:ks.map((g,i)=>({g,min:v[i],h:h[i],p:p[i]}))};
+}
+// What she typed herself: hours (0 to 24, 1.5 is fine) and minutes (0 to 59). Gives {m} or {err}
+function own(h,m){
+  if(!h&&!m||h==='.')return {err:'כתבי כאן מספר'};
+  if(+m>59)return {err:'דקות: מספר בין 0 ל־59'};
+  const t=Math.round(+(h||0)*60)+ +(m||0);
+  return t>DAY?{err:'ביממה יש רק 24 שעות'}:{m:t};
+}
+// Minutes each time, or a number of times: a whole number up to the limit
+const whole=(v,u)=>v===''?{err:'כתבי כאן מספר'}:+v>(u==='min'?240:50)?{err:u==='min'?'עד 240 דקות לכל פעם':'עד 50 פעמים'}:{m:+v};
+const digits=(v,dec)=>{v=v.replace(/,/g,'.').replace(dec?/[^0-9.]/g:/[^0-9]/g,'');if(!dec)return v.slice(0,3);const [i,...r]=v.split('.');return i.slice(0,2)+(r.length?'.'+r.join('').slice(0,2):'')};
+globalThis.weekCalc={calc,fit,own,whole,digits,item,Q,ROWS};
+
+const chip=(type,name,val,txt)=>`<label><input type="${type}" id="${name}-${val}" name="${name}" value="${val}"><span>${txt}</span></label>`;
+const words=(id,ph)=>`<div class="own" id="${id}-own" hidden><input class="txt" type="text" id="${id}-txt" maxlength="60" autocomplete="off" aria-label="${ph}" placeholder="${ph}"><span class="err" id="${id}-err" role="status"></span></div>`;
+const box=(id,label,mode)=>`<input type="text" inputmode="${mode}" id="${id}" autocomplete="off" aria-label="${label}" placeholder="0"><span>${label}</span>`;
+const rowHtml=r=>`<fieldset id="r-${r.k}"><legend>${r.t||r.q.q}</legend>${r.t?'':`<div class="hint">${r.q.h}</div>`}<div class="opts" style="--n:${r.o.length+1}">${r.o.map(m=>chip('radio',r.k,m,face(m,r.u))).join('')}${chip('radio',r.k,'other','אחר')}</div>
+<div class="own" id="${r.k}-own" hidden>${r.u==='hours'?box(r.k+'-h','שעות','decimal')+box(r.k+'-m','דקות','numeric'):box(r.k+'-n',r.u==='min'?'דקות':'פעמים','numeric')}<span class="err" id="${r.k}-err" role="status"></span></div></fieldset>`;
+for(const d of 'nwe')document.querySelector(`#s-${d} .qs`).innerHTML=Q.filter(q=>q.d===d).map(q=>{const h=ROWS.filter(r=>r.q===q).map(rowHtml).join('');
+  return q.o?`<div id="q-${q.k}">${h}</div>`:`<div class="task" id="q-${q.k}"><h3>${q.q}</h3>${q.h?`<div class="hint">${q.h}</div>`:''}${h}<div class="sum" id="${q.k}-sum"></div></div>`}).join('');
+$('wish').innerHTML=`<fieldset style="padding:0"><legend>ממה היית רוצה יותר?</legend><div class="hint">לא חובה. אפשר לסמן כמה.</div><div class="opts">${WISH.map((x,i)=>chip('checkbox','wish',i,x)).join('')}${chip('checkbox','wish','other','אחר')}</div>${words('wish','במילים שלך')}</fieldset>`;
+$('resto').innerHTML=Object.entries(REST).map(([k,t])=>chip('radio','rest',k,t)).join('')+chip('radio','rest','other','אחר');
+$('restx').innerHTML=words('rest','על מה הולך הזמן הזה?');
+$('rest-none').checked=true;
+const safe=t=>t.replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const row=(n,c)=>`<div class="row"><b>${n}</b>${c.map(g=>`<div class="c ${g}"></div>`).join('')}</div>`;
+const weekHtml=r=>['א','ב','ג','ד','ה','ו','ש'].map((n,i)=>row(n,r.days[i<5?'w':'e'].cells)).join('');
+const picked=n=>document.querySelector(`input[name="${n}"]:checked`);
+const fail=(id,e)=>{$(id+'-err').textContent=e||''; for(const x of ['h','m','n','txt'])$(id+'-'+x)?.setAttribute('aria-invalid',!!e)};
+// Reads every answer; bad lists the "other" boxes that still need a proper value
+function read(){
+  const v={}, a={}, miss=[], bad=[];
+  for(const r of ROWS){const e=picked(r.k), o=e?.value==='other'; $(r.k+'-own').hidden=!o;
+    if(o){const x=r.u==='hours'?own($(r.k+'-h').value,$(r.k+'-m').value):whole($(r.k+'-n').value,r.u); fail(r.k,x.err); if(x.err)bad.push('r-'+r.k); else v[r.k]=x.m} else if(e)v[r.k]=+e.value}
+  for(const q of Q){const x=item(q,v), seen=ROWS.some(r=>r.q===q&&r.k in v); if(seen)a[q.k]=x.m; if(x.miss)miss.push('q-'+q.k);
+    if(!q.o)$(q.k+'-sum').textContent=x.miss||!seen?'':x.m?`יוצא ${near(x.m)} ביום${q.per===5?' חול, בממוצע':q.per===7?', בממוצע':''}`:'לא נספר זמן'}
+  const text={};
+  for(const [id,on,at] of [['wish',$('wish-other').checked,'wish'],['rest',$('rest-other').checked,'restq']]){
+    $(id+'-own').hidden=!on; const t=$(id+'-txt').value.trim(), e=on&&!/\p{L}/u.test(t)?'כתבי כאן כמה מילים':''; fail(id,e);
+    if(e)bad.push(at); else if(on)text[id]=t}
+  return {a,bad,text,miss};
+}
+
+function draw(){
+  const {a,bad,text,miss}=read(), pick=picked('rest')?.value||'none', rest=pick==='other'?'none':pick, r=calc(a,rest), any=Q.some(q=>q.k in a);
+  if(!(r.spare>0)){const i=bad.indexOf('restq');if(i>=0)bad.splice(i,1)}
+  const name=g=>g==='none'&&pick==='other'&&text.rest?text.rest:G[g];
+  $('hero').innerHTML=weekHtml(r);
+  for(const d in D){
+    const x=r.days[d], s=$('s-'+d), left=DAY-x.raw;
+    s.querySelector('.cells').innerHTML=x.cells.map(g=>`<div class="c ${g}"></div>`).join('');
+    s.querySelector('.t').textContent=x.over?`סימנת ${near(x.raw)}, וביממה יש 24`:left?`${near(x.raw)} מתוך 24, כולל מה שבכל יום`:'סימנת את כל 24 השעות';
+    s.querySelector('.over').hidden=!x.over;
+  }
+  const over=Object.keys(D).filter(d=>r.days[d].over);
+  const overText=over.map(d=>`ב${D[d].name} סימנת ${near(r.days[d].raw)} ליממה, ${near(r.days[d].over)} יותר מ־24.`).join(' ');
+  $('scaled').hidden=!over.length;
+  $('scaled').textContent=over.length?overText+' כנראה חלק מהדברים קורים ביחד. לכן הכול הוקטן כאן באותו יחס, כדי להיכנס ל־24 שעות. אפשר גם לחזור ולתקן.':'';
+  const next=bad[0]||miss[0];
+  $('missing').hidden=!any||!next;
+  $('missing').innerHTML=next?`${bad.length?'יש "אחר" שעוד צריך להשלים, ורק אז אפשר להעתיק.':miss.length===1?'נשארה שאלה אחת בלי תשובה.':'נשארו '+miss.length+' שאלות בלי תשובה.'} <a href="#${next}" style="color:inherit;font-weight:700">${bad.length?'להשלמה':'לשאלה הבאה'}</a>`:'';
+  $('empty').hidden=any; $('out').hidden=!any; $('copy').disabled=!any||!!bad.length;
+  $('grid').innerHTML=weekHtml(r);
+  const show=r.groups.filter(x=>x.g!=='none'||x.min>0);
+  $('groups').innerHTML=show.map(x=>`<div class="g"><div><strong>${safe(name(x.g))}</strong><span>${hrs(x.h,x.min)}</span><span class="p">${x.p}%</span></div><div class="track"><i class="${x.g}" style="width:${x.min/100.8}%"></i></div></div>`).join('');
+  $('restq').hidden=!(r.spare>0);
+  $('restt').textContent=`${near(r.spare)} בשבוע לא סומנו`;
+  $('parts').innerHTML=show.filter(x=>x.g!=='none'&&x.min>0).map(x=>{
+    const l=Object.entries(r.item).filter(([k,m])=>k.startsWith(x.g+'|')&&m>0).map(([k,m])=>[k.split('|')[1],m]); if(rest===x.g&&r.spare)l.push(['זמן שלא סומן',r.spare]);
+    const h=fit(l.map(i=>i[1]),x.h); return `<dt>${G[x.g]}</dt>`+l.map((i,n)=>`<dd><span>${i[0]}</span><span>${hrs(h[n],i[1])}</span></dd>`).join('')}).join('');
+  const w=[...WISH.filter((x,i)=>$('wish-'+i).checked),...(text.wish?[text.wish]:[])], notes=[];
+  if(r.spare&&rest!=='none')notes.push(`"${G[rest]}" כולל ${near(r.spare)} שלא סומנו`);
+  if(over.length)notes.push('הסימונים עברו 24 שעות ליממה, והוקטנו באותו יחס');
+  $('text').textContent=any?['השבוע שלי ב־168 שעות',...show.map(x=>`• ${name(x.g)}: ${hrs(x.h,x.min)} (${x.p}%)`),...(notes.length?['',...notes]:[]),...(w.length?['','הייתי רוצה יותר: '+w.join(', ')]:[])].join('\n'):'עוד אין תוצאה להעתיק.';
+}
+for(const d in D)document.querySelector(`#s-${d} .over`).textContent='סימנת יותר מ־24 שעות ביממה. כנראה חלק מהדברים קורים ביחד. אפשר להוריד ממה שפחות עיקרי, או להשאיר, והדף יקטין הכול באותו יחס.';
+document.addEventListener('change',e=>{$('said').textContent='';draw();if(e.target.value==='other'&&e.target.checked)($(e.target.name+'-h')||$(e.target.name+'-n')||$(e.target.name+'-txt'))?.focus()});
+// Number boxes keep digits only, also when text is pasted
+document.addEventListener('input',e=>{const t=e.target;if(t.type!=='text')return;let cut=false;
+  if(!t.classList.contains('txt')){const v=digits(t.value,t.id.endsWith('-h'));cut=v!==t.value.replace(/,/g,'.');if(t.value!==v)t.value=v}
+  $('said').textContent='';draw();if(cut)$(t.id.slice(0,-2)+'-err').textContent='אפשר לכתוב כאן רק מספרים'});
+$('copy').onclick=async()=>{const t=$('text').textContent;let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch{const x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity=0;document.body.append(x);x.select();try{ok=document.execCommand('copy')}catch{}x.remove()}
+  $('said').textContent=ok?'הועתק. אפשר להדביק בהודעה.':'ההעתקה לא הצליחה. לחצי לחיצה ארוכה על הטקסט והעתיקי אותו.'};
+let armed=false;
+$('reset').onclick=e=>{const b=e.currentTarget;if(!armed){armed=true;b.textContent='בטוח? לחיצה נוספת מוחקת הכול';setTimeout(()=>{armed=false;b.textContent='למחוק הכול ולהתחיל מחדש'},4000);return}
+  document.querySelectorAll('input').forEach(i=>{i.checked=false;if(i.type==='text')i.value=''});$('rest-none').checked=true;$('said').textContent='';draw();scrollTo(0,0)};
+const boot=s=>{for(const i of s?.on||[])if($(i))$(i).checked=true;for(const i in s?.txt||{})if($(i))$(i).value=s.txt[i];draw()};
+const hot=globalThis.claude?.hot;
+hot?.snapshot?.(()=>({on:[...document.querySelectorAll('input:checked')].map(i=>i.id),txt:Object.fromEntries([...document.querySelectorAll('input[type=text]')].map(i=>[i.id,i.value]))}));
+draw(); hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
